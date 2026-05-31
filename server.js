@@ -112,7 +112,14 @@ h1{margin-bottom:20px}li{margin:8px 0}a{color:#2563eb;text-decoration:none}
 a:hover{text-decoration:underline}</style></head>
 <body><h1>Mind Maps</h1><ul>${links}</ul></body></html>`);
     execSync('npx gh-pages -d output', { cwd: __dirname, stdio: 'pipe' });
-    res.json({ message: 'Deployed to GitHub Pages!' });
+    // Derive GitHub Pages URL from git remote
+    let url = null;
+    try {
+      const remote = execSync('git remote get-url origin', { cwd: __dirname }).toString().trim();
+      const m = remote.match(/github\.com[:/]([^/]+)\/([^/.]+)/);
+      if (m) url = `https://${m[1].toLowerCase()}.github.io/${m[2]}/`;
+    } catch {}
+    res.json({ message: 'Deployed!', url });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

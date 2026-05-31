@@ -67,11 +67,29 @@ function list() {
   files.forEach(f => console.log(' -', f.replace('.md', '')));
 }
 
-function deploy() {
-  console.log('Deploying output/ to GitHub Pages...');
+function getGHPagesUrl() {
   try {
-    execSync('npx gh-pages -d output', { cwd: ROOT, stdio: 'inherit' });
-    console.log('Deployed!');
+    const remote = execSync('git remote get-url origin', { cwd: ROOT }).toString().trim();
+    const match = remote.match(/github\.com[:/]([^/]+)\/([^/.]+)/);
+    if (!match) return null;
+    const [, user, repo] = match;
+    return `https://${user.toLowerCase()}.github.io/${repo}/`;
+  } catch { return null; }
+}
+
+function deploy(mapName) {
+  console.log('\nDeploying to GitHub Pages...');
+  try {
+    buildIndex();
+    execSync('npx gh-pages -d output', { cwd: ROOT, stdio: 'pipe' });
+    const base = getGHPagesUrl();
+    if (base) {
+      console.log('\n✓ Deployed!');
+      console.log('  Gallery : ' + base);
+      if (mapName) console.log('  This map: ' + base + mapName + '.html');
+    } else {
+      console.log('\n✓ Deployed to gh-pages branch!');
+    }
   } catch (e) {
     console.error('Deploy failed:', e.message);
   }
@@ -101,6 +119,7 @@ const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--open') flags.open = true;
   else if (args[i] === '--save') flags.save = true;
+  else if (args[i] === '--deploy') flags.deploy = true;
   else if (args[i] === '--name') flags.name = args[++i];
   else positional.push(args[i]);
 }
@@ -108,16 +127,20 @@ for (let i = 0; i < args.length; i++) {
 (async () => {
   switch (cmd) {
     case 'generate':
-    case 'gen':
+    case 'gen': {
       if (!positional[0]) return console.error('Usage: mm generate <file.md|name|"markdown">');
-      await generate(positional[0], flags);
+      const outFile = await generate(positional[0], flags);
+      if (flags.deploy) {
+        const mapName = path.basename(outFile, '.html');
+        deploy(mapName);
+      }
       break;
+    }
     case 'list':
     case 'ls':
       list();
       break;
     case 'deploy':
-      buildIndex();
       deploy();
       break;
     case 'index':
@@ -129,10 +152,9 @@ for (let i = 0; i < args.length; i++) {
     default:
       console.log(`mm - Mind Map CLI
 Commands:
-  mm generate <file.md|name|"markdown"> [--open] [--save] [--name <name>]
-  mm list
-  mm deploy         build index + push output/ to GitHub Pages
-  mm index          rebuild gallery index.html
-  mm serve          start the web server`);
+  mm generate <file.md|name>  [--save] [--open] [--deploy] [--name <n>]
+  mm deploy                   push all maps to GitHub Pages + print URL
+  mm list                     list saved maps
+  mm serve                    start the web UI at localhost:3000`);
   }
 })();
