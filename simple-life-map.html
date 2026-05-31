@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<title>Markmap</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+#mindmap {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+.markmap-dark {
+  background: #27272a;
+  color: white;
+}
+</style>
+
+</head>
+<body>
+<svg id="mindmap"></svg>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js"></script><script>((getMarkmap, getOptions, root2, jsonOptions) => {
+              const markmap = getMarkmap();
+              window.mm = markmap.Markmap.create(
+                "svg#mindmap",
+                (getOptions || markmap.deriveOptions)(jsonOptions),
+                root2
+              );
+              if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                document.documentElement.classList.add("markmap-dark");
+              }
+            })(() => window.markmap,null,{"content":"Freedom","children":[{"content":"Health","children":[{"content":"Physical","children":[{"content":"Strength","children":[],"payload":{"tag":"li","lines":"4,5"}},{"content":"Physique","children":[],"payload":{"tag":"li","lines":"5,6"}},{"content":"Endurance","children":[],"payload":{"tag":"li","lines":"6,8"}}],"payload":{"tag":"h3","lines":"3,4"}},{"content":"Mental","children":[{"content":"Clarity","children":[],"payload":{"tag":"li","lines":"9,10"}},{"content":"Peace","children":[],"payload":{"tag":"li","lines":"10,11"}},{"content":"Learning","children":[],"payload":{"tag":"li","lines":"11,13"}}],"payload":{"tag":"h3","lines":"8,9"}}],"payload":{"tag":"h2","lines":"2,3"}},{"content":"Wealth","children":[{"content":"Business","children":[{"content":"Value Creation","children":[],"payload":{"tag":"li","lines":"15,16"}},{"content":"Communication","children":[],"payload":{"tag":"li","lines":"16,17"}},{"content":"Networking","children":[],"payload":{"tag":"li","lines":"17,19"}}],"payload":{"tag":"h3","lines":"14,15"}},{"content":"Freedom","children":[{"content":"Time","children":[],"payload":{"tag":"li","lines":"20,21"}},{"content":"Travel","children":[],"payload":{"tag":"li","lines":"21,22"}},{"content":"Contribution","children":[],"payload":{"tag":"li","lines":"22,24"}}],"payload":{"tag":"h3","lines":"19,20"}}],"payload":{"tag":"h2","lines":"13,14"}},{"content":"Relationships","children":[{"content":"Family","children":[{"content":"Love","children":[],"payload":{"tag":"li","lines":"26,27"}},{"content":"Presence","children":[],"payload":{"tag":"li","lines":"27,28"}},{"content":"Support","children":[],"payload":{"tag":"li","lines":"28,30"}}],"payload":{"tag":"h3","lines":"25,26"}},{"content":"Friends","children":[{"content":"Trust","children":[],"payload":{"tag":"li","lines":"31,32"}},{"content":"Growth","children":[],"payload":{"tag":"li","lines":"32,34"}}],"payload":{"tag":"h3","lines":"30,31"}},{"content":"Partner","children":[{"content":"Compatibility","children":[],"payload":{"tag":"li","lines":"35,36"}},{"content":"Support","children":[],"payload":{"tag":"li","lines":"36,38"}}],"payload":{"tag":"h3","lines":"34,35"}}],"payload":{"tag":"h2","lines":"24,25"}},{"content":"Become","children":[{"content":"Healthy","children":[],"payload":{"tag":"li","lines":"39,40"}},{"content":"Disciplined","children":[],"payload":{"tag":"li","lines":"40,41"}},{"content":"Independent","children":[],"payload":{"tag":"li","lines":"41,42"}},{"content":"Wise","children":[],"payload":{"tag":"li","lines":"42,43"}},{"content":"Helpful","children":[],"payload":{"tag":"li","lines":"43,44"}}],"payload":{"tag":"h2","lines":"38,39"}}],"payload":{"tag":"h1","lines":"0,1"}},null)</script>
+</body>
+</html>
