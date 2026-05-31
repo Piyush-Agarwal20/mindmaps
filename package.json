@@ -1,0 +1,23 @@
+{
+  "name": "mind-mapping",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "mm": "node cli/mm.js"
+  },
+  "bin": {
+    "mm": "cli/mm.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Mind mapping system with markmap + markxmind, Web UI, CLI, and GitHub Pages deploy",
+  "dependencies": {
+    "@markxmind/markxmind-core": "^0.1.2",
+    "express": "^5.2.1",
+    "gh-pages": "^6.3.0",
+    "markmap-lib": "^0.18.12",
+    "markmap-render": "^0.18.12"
+  }
+}
